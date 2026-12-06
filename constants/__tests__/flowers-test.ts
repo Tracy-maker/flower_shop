@@ -31,3 +31,6 @@ describe('flower calendar',()=>{
  test('month starts Monday and handles leap years',()=>{expect(monthDays(2026,11)[0]).toBeNull();expect(monthDays(2026,11)[1]).toBe('2026-12-01');expect(monthDays(2028,1).filter(Boolean)).toHaveLength(29);});
  test('validates real local dates and booking range',()=>{expect(dateKey(new Date(2026,11,7))).toBe('2026-12-07');expect(validDate('2026-12-06','2026-12-07')).toBe(false);expect(validDate('2027-02-30','2026-12-07')).toBe(false);expect(validDate('2027-01-15','2026-12-07','2027-03-07')).toBe(true);expect(validDate('2027-04-01','2026-12-07','2027-03-07')).toBe(false);});
 });
+
+import {similarFlowers,bagRecommendations,newArrivals} from '../flowers';
+test('recommendations exclude selected bouquet and respect budget',()=>{expect(similarFlowers('rose',38).every(p=>p.id!=='rose'&&p.price<=38)).toBe(true);expect(similarFlowers('rose',38).length).toBeGreaterThan(0);expect(bagRecommendations({rose:1,sun:1}).every(p=>!['rose','sun'].includes(p.id))).toBe(true);expect(newArrivals.length).toBeGreaterThan(0);});
