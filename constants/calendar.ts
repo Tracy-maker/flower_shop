@@ -1,0 +1,3 @@
+export function dateKey(d:Date){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+export function monthDays(year:number,month:number){const first=new Date(year,month,1);const offset=(first.getDay()+6)%7;return [...Array<null>(offset).fill(null),...Array.from({length:new Date(year,month+1,0).getDate()},(_,i)=>dateKey(new Date(year,month,i+1)))];}
+export function validDate(key:string,min:string,max?:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(key))return false;const [y,m,d]=key.split('-').map(Number);return dateKey(new Date(y,m-1,d))===key&&key>=min&&(!max||key<=max);}

@@ -18,3 +18,16 @@ describe('flower store',()=>{
   expect(changeBag({},'rose',NaN)).toEqual({});
  });
 });
+
+import {dailyOffer,checkoutTotals} from '../offers';
+describe('seasonal offers and fulfillment',()=>{
+ test('Christmas offers rotate daily',()=>{expect(dailyOffer(new Date(2026,11,7)).title).toBe('Christmas · 10% off');expect(dailyOffer(new Date(2026,11,8)).kind).toBe('pair');expect(dailyOffer(new Date(2026,11,9)).kind).toBe('delivery');expect(filterFlowers('','Christmas').map(p=>p.id)).toEqual(['christmas','festive']);});
+ test('pickup is free and percentage discounts are applied',()=>{expect(checkoutTotals(55,1,'pickup',dailyOffer(new Date(2026,11,7)))).toEqual({subtotal:55,discount:5.5,fee:0,total:49.5});});
+ test('pair discounts and delivery thresholds are transparent',()=>{expect(checkoutTotals(100,2,'delivery',dailyOffer(new Date(2026,11,8))).total).toBe(104);expect(checkoutTotals(80,2,'delivery',dailyOffer(new Date(2026,11,9))).fee).toBe(0);expect(checkoutTotals(79,1,'delivery',dailyOffer(new Date(2026,11,9))).fee).toBe(12);expect(checkoutTotals(0,0,'delivery',dailyOffer(new Date(2026,11,9))).total).toBe(0);});
+});
+
+import {dateKey,monthDays,validDate} from '../calendar';
+describe('flower calendar',()=>{
+ test('month starts Monday and handles leap years',()=>{expect(monthDays(2026,11)[0]).toBeNull();expect(monthDays(2026,11)[1]).toBe('2026-12-01');expect(monthDays(2028,1).filter(Boolean)).toHaveLength(29);});
+ test('validates real local dates and booking range',()=>{expect(dateKey(new Date(2026,11,7))).toBe('2026-12-07');expect(validDate('2026-12-06','2026-12-07')).toBe(false);expect(validDate('2027-02-30','2026-12-07')).toBe(false);expect(validDate('2027-01-15','2026-12-07','2027-03-07')).toBe(true);expect(validDate('2027-04-01','2026-12-07','2027-03-07')).toBe(false);});
+});
