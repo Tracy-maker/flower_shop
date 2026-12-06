@@ -1,0 +1,23 @@
+name: Flower Shop CI
+on:
+  push:
+    branches: [main, feature/floral-storefront]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test -- --watchAll=false --runInBand constants/__tests__/flowers-test.ts
+      - run: npx expo export --platform web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flower-shop-web
+          path: dist
