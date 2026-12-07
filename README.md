@@ -48,3 +48,17 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Gift finder (proposed)
+
+The local gift assistant recommends up to three actual demo catalog items by selected occasion and bouquet budget, and prepares a simple greeting message. The shopper explicitly adds a selected bouquet to the bag. Delivery charges are separate, and stock and fulfillment are not verified. This feature uses deterministic rules, not a language model; no API key or external service is required.
+
+```mermaid
+flowchart LR
+ A[Occasion and budget] --> B[Validate and filter catalog]
+ B --> C[Rank matching bouquets]
+ C --> D[Review greeting and choose gift]
+ D --> E[User adds to bag]
+```
+
+Source: [giftAssistant.ts](constants/giftAssistant.ts), [FloralStore.tsx](components/FloralStore.tsx), and [unit tests](constants/__tests__/flowers-test.ts).
