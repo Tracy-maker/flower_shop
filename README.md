@@ -1,40 +1,48 @@
 # Flower Shop
 
-A small floral storefront for browsing bouquets, finding gifts and exploring the journey from product selection to a demo order. The interface is designed for both mobile and web.
+A cross-platform floral shopping prototype designed around choosing a bouquet, exploring seasonal offers and arranging a preferred collection or delivery date.
 
-## How it works
+[Explore the web demo](https://yings-flower-shop.vercel.app/)
 
-Expo Router provides the application structure. The storefront uses a local product catalogue and shared shopping rules to filter flowers, manage the bag and calculate order totals. A calendar lets the shopper choose a preferred date for pickup or delivery.
+## Architecture
+
+Expo Router manages navigation across mobile and web. React Native components present the catalogue and shopping bag. Shared TypeScript modules contain the product data, seasonal offers, pricing rules and calendar validation, keeping business logic separate from presentation.
 
 ```mermaid
-flowchart LR
-    A[Browse flowers] --> B[Choose a bouquet]
-    B --> C[Shopping bag]
-    C --> D[Offers and order totals]
-    D --> E[Pickup or delivery date]
-    E --> F[Demo order]
-    G[Local catalogue] --> A
-    G --> D
+flowchart TD
+    U[Shopper] --> UI[Expo Router and storefront]
+    UI --> C[Product catalogue]
+    UI --> B[Shopping bag]
+    B --> R[Offer and pricing rules]
+    R --> D[Pickup or delivery calendar]
+    D --> O[Demo order confirmation]
 ```
+
+## Main features
+
+- Browse bouquets and seasonal collections.
+- Manage quantities and calculate discounts and delivery fees.
+- Select pickup or delivery dates and add a gift note.
+- Explore floral services for special occasions and events.
 
 ## Project structure
 
-| Folder | What it does |
+| Directory | Responsibility |
 | --- | --- |
-| `app/` | Navigation and screen layouts |
-| `components/` | Storefront, product illustrations and calendar |
-| `constants/` | Catalogue, shopping bag, offers and date rules |
-| `hooks/` | Theme and platform-specific behaviour |
+| `app/` | Screen layouts and navigation |
+| `components/` | Storefront and booking calendar |
+| `constants/` | Catalogue, offers and date rules |
+| `hooks/` | Theme and platform behaviour |
 
-**Built with:** Expo, React Native, TypeScript and Expo Router.
+**Technology:** Expo, React Native, TypeScript and Expo Router.
 
-## Run locally
+## Getting started
 
 ```bash
 npm ci
 npm run web
 ```
 
-Use `npx tsc --noEmit` for type checking, `npm test -- --watchAll=false --runInBand constants/__tests__/flowers-test.ts` for the shopping logic tests and `npx expo export --platform web` for the web build.
+Run `npx tsc --noEmit` to check types and `npx expo export --platform web` to build for web.
 
-The shop is a working prototype with a demo catalogue and order flow, not a live payment or delivery service.
+The catalogue and checkout are demonstrations; no real payment or delivery is processed.
