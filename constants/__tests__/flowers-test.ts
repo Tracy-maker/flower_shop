@@ -34,3 +34,6 @@ describe('flower calendar',()=>{
 
 import {similarFlowers,bagRecommendations,newArrivals} from '../flowers';
 test('recommendations exclude selected bouquet and respect budget',()=>{expect(similarFlowers('rose',38).every(p=>p.id!=='rose'&&p.price<=38)).toBe(true);expect(similarFlowers('rose',38).length).toBeGreaterThan(0);expect(bagRecommendations({rose:1,sun:1}).every(p=>!['rose','sun'].includes(p.id))).toBe(true);expect(newArrivals.length).toBeGreaterThan(0);});
+
+import {recommendGifts,giftMessage} from '../giftAssistant';
+test('gift recommendations respect budget and occasion',()=>{expect(recommendGifts('Birthday',40).map(p=>p.id)).toEqual(['sun','rose']);expect(recommendGifts('Christmas',30)).toEqual([]);expect(recommendGifts('All',NaN)).toEqual([]);expect(giftMessage('Birthday','Mum')).toContain('Dear Mum');});
