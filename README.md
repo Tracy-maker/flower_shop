@@ -1,4 +1,4 @@
-# Flower Shop
+# Petal & Wish
 
 A small floral storefront for browsing bouquets, finding gifts and exploring the journey from product selection to a demo order. The interface is designed for both mobile and web.
 
@@ -16,6 +16,8 @@ flowchart LR
     G[Local catalogue] --> A
     G --> D
 ```
+
+The gift finder recommends bouquets from the local catalogue using an occasion and budget. It also prepares a greeting that the shopper can review before adding a gift to the bag. This is a rule-based assistant, not a language model.
 
 ## Project structure
 

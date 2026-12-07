@@ -23,3 +23,16 @@ export function changeBag(bag: Bag,id: string,delta: number): Bag {
 }
 export const bagCount = (bag: Bag) => flowers.reduce((n,p)=>n+(bag[p.id]||0),0);
 export const bagTotal = (bag: Bag) => flowers.reduce((n,p)=>n+p.price*(bag[p.id]||0),0);
+
+export const newArrivals=flowers.filter(p=>['christmas','festive','blue'].includes(p.id));
+export function similarFlowers(id:string,budget=Infinity){
+ const base=flowers.find(p=>p.id===id);if(!base)return [];
+ return flowers.filter(p=>p.id!==id&&p.price<=budget).sort((a,b)=>{
+ const score=(p:Flower)=>p.occasions.filter(o=>base.occasions.includes(o)).length;
+ return score(b)-score(a)||Math.abs(a.price-base.price)-Math.abs(b.price-base.price)||a.price-b.price;
+ }).slice(0,3);
+}
+export function bagRecommendations(bag:Bag){
+ const ids=Object.keys(bag).filter(id=>bag[id]>0);
+ return [...new Set(ids.flatMap(id=>similarFlowers(id).map(p=>p.id)))].filter(id=>!ids.includes(id)).map(id=>flowers.find(p=>p.id===id)!).slice(0,3);
+}
